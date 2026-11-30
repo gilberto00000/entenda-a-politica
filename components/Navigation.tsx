@@ -1,0 +1,3 @@
+import type { Page } from "../data/types";
+const links = [{id:"inicio",icon:"⌂",label:"Início"},{id:"poderes",icon:"🏛",label:"Poderes"},{id:"cargos",icon:"♙",label:"Cargos públicos"},{id:"perguntas",icon:"❔",label:"Perguntas"}] as const;
+export function Navigation({page,onNavigate,mobile=false,open=false}:{page:Page;onNavigate:(p:Page)=>void;mobile?:boolean;open?:boolean}) {return <nav aria-label={mobile?"Navegação inferior":"Navegação principal"} className={mobile?"bottom-nav":`nav-tabs ${open?"show":""}`}>{links.map(l=><button key={l.id} aria-current={page===l.id?"page":undefined} className={page===l.id?"active":""} onClick={()=>onNavigate(l.id)}><span>{l.icon}</span>{mobile?"": "  "}{mobile&&l.id==="cargos"?"Cargos":l.label}</button>)}</nav>}

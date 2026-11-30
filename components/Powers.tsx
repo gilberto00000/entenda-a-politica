@@ -1,0 +1,14 @@
+export function Powers() { return (<><div className="page-intro"><p className="eyebrow">Como o Estado funciona</p><h1>Conheça os Poderes</h1><p className="sub">No Brasil, Executivo, Legislativo e Judiciário têm funções diferentes. Eles são independentes e devem atuar em harmonia, com controles previstos na Constituição.</p></div><div className="power-detail-list">
+<article className="power-detail green" id="executivo">
+<div className="main"><div className="detail-title"><span className="icon" style={{background:"var(--green)"}}>♟</span><div><h2>Poder Executivo</h2><p>Administra o Estado e executa políticas públicas.</p></div></div><h4>Quem exerce?</h4><ul><li>Presidente da República — esfera federal</li><li>Governadores — esfera estadual e distrital</li><li>Prefeitos — esfera municipal</li></ul><h4>O que faz?</h4><p>Coordena a administração pública, executa leis, propõe políticas e gerencia serviços e recursos conforme suas competências.</p></div>
+<div className="illustration" style={{color:"var(--green)"}}>🏛</div>
+</article>
+<article className="power-detail blue" id="legislativo">
+<div className="main"><div className="detail-title"><span className="icon" style={{background:"var(--blue)"}}>🏛</span><div><h2>Poder Legislativo</h2><p>Elabora leis, representa a população e fiscaliza.</p></div></div><h4>Quem exerce?</h4><ul><li>Deputados federais e senadores — Congresso Nacional</li><li>Deputados estaduais — Assembleias Legislativas</li><li>Deputados distritais — Câmara Legislativa do DF</li><li>Vereadores — Câmaras Municipais</li></ul><h4>O que faz?</h4><p>Debate e vota propostas, aprova orçamentos e fiscaliza atos do Executivo, respeitando as competências de cada esfera.</p></div>
+<div className="illustration" style={{color:"var(--blue)"}}>🏢</div>
+</article>
+<article className="power-detail purple" id="judiciario">
+<div className="main"><div className="detail-title"><span className="icon" style={{background:"var(--purple)"}}>⚖</span><div><h2>Poder Judiciário</h2><p>Julga conflitos e protege direitos.</p></div></div><h4>Quem exerce?</h4><ul><li>Juízes e juízas</li><li>Desembargadores e desembargadoras</li><li>Ministros dos tribunais superiores</li></ul><h4>O que faz?</h4><p>Interpreta e aplica o direito em casos concretos, resolve conflitos e controla a constitucionalidade nos termos previstos em lei.</p></div>
+<div className="illustration" style={{color:"var(--purple)"}}>⚖</div>
+</article>
+</div><section className="section" style={{marginTop:"18px"}}><h2>Importante lembrar</h2><p className="sub">Nem todo órgão público pertence ao mesmo Poder, e nem toda função pública é um cargo eletivo. Ministério Público, Defensoria Pública e tribunais de contas têm atribuições próprias previstas na Constituição.</p></section></>); }
