@@ -1,5 +1,61 @@
-import { useEffect, useRef, useState } from "react";
+import { Check, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { Role } from "../data/types";
-const tabs=["O que faz?","Onde atua?","Situações frequentes"];
-export function RoleModal({role:r,onClose}:{role:Role;onClose:()=>void}){const [tab,setTab]=useState(0);const close=useRef<HTMLButtonElement>(null);useEffect(()=>{const previous=document.activeElement as HTMLElement;const overflow=document.body.style.overflow;document.body.style.overflow="hidden";close.current?.focus();return()=>{document.body.style.overflow=overflow;previous?.focus()}},[]);return <div className="modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onClick={e=>{if(e.target===e.currentTarget)onClose()}} onKeyDown={e=>{if(e.key==="Escape")onClose();if(e.key==="Tab"){const buttons=Array.from(e.currentTarget.querySelectorAll("button"));if(e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons[buttons.length-1]?.focus()}else if(!e.shiftKey&&document.activeElement===buttons[buttons.length-1]){e.preventDefault();buttons[0]?.focus()}}}}><div className="modal"><div className="modal-head"><div className="role-avatar" style={{background:r.color}}>{r.icon}</div><div><h2 id="modalTitle">{r.name}</h2><p>{r.power} • Esfera: {r.sphere}</p></div><button ref={close} className="close" aria-label="Fechar" onClick={onClose}>×</button></div><div className="modal-tabs">{tabs.map((t,i)=><button key={t} className={tab===i?"active":""} aria-pressed={tab===i} onClick={()=>setTab(i)}>{t}</button>)}</div><div className="modal-content">{tab===0?<><p>{r.what}</p><h3>Principais funções</h3><CheckList items={r.situations}/><div className="info-box"><strong>Limites do cargo</strong><br/>{r.limits}</div></>:tab===1?<><p>{r.where}</p><h3>Esfera de atuação</h3><p>O Brasil organiza competências entre União, estados, Distrito Federal e municípios. O cargo deve atuar dentro das atribuições definidas pela Constituição e pelas leis.</p><div className="info-box"><strong>Esfera:</strong> {r.sphere}<br/><strong>Poder:</strong> {r.power}</div></>:<><h3>Exemplos do dia a dia</h3><CheckList items={r.situations}/><p>Esses exemplos são introdutórios. A responsabilidade concreta pode depender do assunto, da esfera de governo e da legislação aplicável.</p></>}</div></div></div>}
-function CheckList({items}:{items:string[]}){return <ul className="check-list">{items.map(x=><li key={x}>{x}</li>)}</ul>}
+
+export function RoleModal({ role, onClose }: { role: Role; onClose: () => void }) {
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButton.current?.focus();
+
+    return () => {
+      document.body.style.overflow = overflow;
+      if (previous instanceof HTMLElement) previous.focus();
+    };
+  }, []);
+
+  return (
+    <div className="modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape") onClose();
+        if (event.key === "Tab") event.preventDefault();
+      }}>
+      <div className="modal">
+        <div className="modal-head">
+          <div className="role-avatar" style={{ background: role.color }} aria-hidden="true"><role.icon size={26} aria-hidden="true" /></div>
+          <div>
+            <h2 id="modalTitle">{role.name}</h2>
+            <p>{role.power} · {role.sphere}</p>
+          </div>
+          <button ref={closeButton} type="button" className="close" aria-label="Fechar" onClick={onClose}><X size={24} aria-hidden="true" /></button>
+        </div>
+        <div className="modal-content">
+          {role.example && <h3>O que faz</h3>}
+          <p>{role.what}</p>
+          <h3>{role.example ? "Principais responsabilidades" : "Vale saber"}</h3>
+          <ul className="check-list">
+            {role.situations.map(item => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}
+          </ul>
+          {role.example && (
+            <>
+              <h3>Exemplo prático</h3>
+              <p>{role.example}</p>
+              <h3>Onde atua</h3>
+              <p>{role.where}</p>
+            </>
+          )}
+          <div className="info-box">
+            <strong>{role.example ? "Limites do cargo" : "Observação"}</strong>
+            <p>{role.limits}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

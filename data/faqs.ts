@@ -9,4 +9,4 @@ export const faqs = [
  ['Quem administra uma escola municipal?','A gestão cotidiana costuma caber à direção escolar e à secretaria municipal de educação. A prefeitura responde pela política e pela rede municipal, conforme a legislação.'],
  ['Quem aprova uma lei?','Depende da esfera. Em geral, o Legislativo correspondente debate e vota a proposta; no Executivo, o chefe pode sancionar ou vetar quando o procedimento prevê essa etapa.'],
  ['Quem julga um conflito?','O Poder Judiciário, por meio do órgão competente para aquele tipo de caso. Nem todo conflito exige processo judicial; alguns podem ser resolvidos por acordo ou mediação.']
-];
+] as const;
